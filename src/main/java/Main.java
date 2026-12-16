@@ -2,6 +2,8 @@ import ejer2.Empleado;
 import ejer2.EmpleadoTiempoCompleto;
 import ejer2.EmpleadoPorHoras;
 import ejer2.Practicante;
+import ejer3.*;
+import ejer5.*;
 void main() {
     Scanner scan = new Scanner(System.in);
     int opcion;
@@ -55,7 +57,7 @@ void main() {
             }
             case 5 -> {
                 System.out.println("\n--- Ejecutando Ejercicio 5 ---");
-                //ejercicio5();
+                ejercicio5();
             }
             case 6 -> {
                 System.out.println("\n--- Ejecutando Ejercicio 6 ---");
@@ -97,4 +99,40 @@ void ejercicio2(){
         }
 
         System.out.println("NÓMINA TOTAL: " + nominaTotal + " €");
+}
+
+
+void ejercicio5 () {
+    Guerrero guerrero1 = new Guerrero("Connan", 1, 200, 20, 10, 25);
+    Guerrero guerrero2 = new Guerrero("Thorin", 1, 200, 20, 10, 25);
+
+    System.out.println("Inicio del combate");
+    System.out.printf("Vida Guerrero1: %d\nVida Guerrero2: %d\n", guerrero1.getPuntosVida(), guerrero2.getPuntosVida());
+    System.out.println("*".repeat(20));
+    System.out.println();
+
+    int turno = 1;
+
+    do {
+        guerrero1.aumentarEnergia();
+        guerrero2.aumentarEnergia();
+        System.out.println("*".repeat(20));
+        System.out.println("Turno: " + turno);
+        guerrero2.recibirDanio((guerrero1.getEnergia() % 5 == 0) ? guerrero1.golpeFuerte() : guerrero1.atacar());
+        System.out.printf("Vida Guerrero1: %d\nVida Guerrero2: %d\n", guerrero1.getPuntosVida(), guerrero2.getPuntosVida());
+        if (!guerrero2.estaVivo()) {
+            System.out.println("*".repeat(20));
+            break;
+        }
+        System.out.println();
+        Random aleatorio = new Random();
+        int critico = aleatorio.nextInt(2);
+        guerrero1.recibirDanio((critico == 0 && guerrero2.getEnergia() >= 2) ? guerrero2.golpeFuerte() : guerrero2.atacar());
+        System.out.printf("Vida Guerrero1: %d\nVida Guerrero2: %d\n", guerrero1.getPuntosVida(), guerrero2.getPuntosVida());
+        System.out.println("*".repeat(20));
+        System.out.println();
+        turno++;
+    } while (guerrero1.estaVivo());
+
+    System.out.printf("\nHa ganado el guerrero %d", (guerrero2.estaVivo()) ? 2 : 1);
 }
