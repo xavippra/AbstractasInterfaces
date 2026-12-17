@@ -21,16 +21,15 @@ public class Guerrero extends Personaje {
 
     public int golpeFuerte() {
         // Solo hace el golpe fuerte si tiene al menos 2 de energía
-        if (energia >= 2) {
+        if (energia >= 5) {
             int danio = atacar() + arma + (energia * 2);
-            energia = 0; // Gasta la energía acumulada
+            energia = 1; // Gasta la energía acumulada
             return danio;
         }
         return atacar(); // Si no tiene energía, hace un ataque normal
     }
 
     public void aumentarEnergia() {
-        // Tope de energía para no hacer "one-shot"
         if (energia < 5) {
             energia++;
         }

@@ -21,8 +21,8 @@ public class Mago extends Personaje {
 
     public void lanzarHechizo(int ataque) {
         if (hechizos > 0) {
-            // Reduce el daño un 40% (más justo que un -10 fijo que anula ataques débiles)
-            ataque = (int) Math.round(ataque * 0.6);
+            // Reduce el daño a la mitad (más justo que un -10 fijo que anula ataques débiles)
+            ataque = (int) Math.round(ataque * 0.5);
             hechizos--;
         }
         recibirDanio(ataque);
