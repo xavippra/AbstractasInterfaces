@@ -7,7 +7,7 @@ public class Guerrero extends Personaje {
     public Guerrero(String nombre, int nivel, int puntosVida, int fuerza, int defensa, int arma) {
         super(nombre, nivel, puntosVida, fuerza, defensa);
         this.arma = arma;
-        energia = 1;
+        this.energia = 1;
     }
 
     public int getEnergia() {
@@ -19,17 +19,20 @@ public class Guerrero extends Personaje {
         return getFuerza() * 2;
     }
 
-    @Override
-    public void recibirDanio(int ataque) {
-        setPuntosVida(getPuntosVida() - Math.max(ataque - getDefensa(), 0));
-    }
-
     public int golpeFuerte() {
-        energia = 1;
-        return atacar() + arma;
+        // Solo hace el golpe fuerte si tiene al menos 2 de energía
+        if (energia >= 2) {
+            int danio = atacar() + arma + (energia * 2);
+            energia = 0; // Gasta la energía acumulada
+            return danio;
+        }
+        return atacar(); // Si no tiene energía, hace un ataque normal
     }
 
     public void aumentarEnergia() {
-        energia++;
+        // Tope de energía para no hacer "one-shot"
+        if (energia < 5) {
+            energia++;
+        }
     }
 }

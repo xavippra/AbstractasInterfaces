@@ -12,35 +12,29 @@ public abstract class Personaje {
         this.defensa = defensa;
     }
 
-    public int getPuntosVida() {
-        return puntosVida;
-    }
-
-    public int getFuerza() {
-        return fuerza;
-    }
-
-    public void setPuntosVida(int puntosVida) {
-        this.puntosVida = puntosVida;
-    }
-
-    public int getDefensa() {
-        return defensa;
-    }
+    public String getNombre() { return nombre; }
+    public int getPuntosVida() { return puntosVida; }
+    public int getFuerza() { return fuerza; }
+    public int getDefensa() { return defensa; }
 
     public abstract int atacar();
 
-    public abstract void recibirDanio(int ataque);
+    public void recibirDanio(int ataque) {
+        int danioReal = Math.max(ataque - defensa, 0);
+        // Evita que la vida quede en números negativos
+        puntosVida = Math.max(puntosVida - danioReal, 0);
+    }
 
     public boolean estaVivo() {
         return puntosVida > 0;
     }
 
     public void subirNivel() {
-        puntosVida += (int) Math.round(puntosVida * 0.1 * nivel);
-        fuerza += (int) Math.round(fuerza * 0.05 * nivel);
-        defensa += (int) Math.round(defensa * 0.05 * nivel);
+        // Quitamos "* nivel" para que en niveles altos no se dispare la vida exponencialmente
+        puntosVida += (int) Math.round(puntosVida * 0.15);
+        fuerza += (int) Math.round(fuerza * 0.10);
+        defensa += (int) Math.round(defensa * 0.10);
         nivel++;
-        System.out.printf("Tu personaje ha subido al nivel %d%n", nivel);
+        System.out.printf("%s ha subido al nivel %d%n", nombre, nivel);
     }
 }
